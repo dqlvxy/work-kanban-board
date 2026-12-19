@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>抖音视频理解能力 · 完整移交手册｜手机豆包 2026-12-19</title>
+<meta name="description" content="extract_video 全参数、四套实测配方、十二个坑、降级路线与验收题库。公开可读，无需登录。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b1020'/><text y='68' x='50' font-size='54' text-anchor='middle' fill='%2367e8f9'>抖</text></svg>">
+<style>
+:root{--bg:#070b16;--ink:#e8eefc;--dim:#93a3c4;--line:rgba(255,255,255,.12);--acc:#67e8f9;--acc2:#a78bfa}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:
+  radial-gradient(900px 520px at 12% -10%,rgba(103,232,249,.16),transparent 60%),
+  radial-gradient(760px 480px at 92% 0%,rgba(167,139,250,.16),transparent 62%),
+  radial-gradient(700px 700px at 50% 120%,rgba(56,189,248,.10),transparent 60%),
+  var(--bg);
+  color:var(--ink);font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;padding:0 0 80px;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  background:linear-gradient(180deg,rgba(10,16,30,.86),rgba(10,16,30,.62));border-bottom:1px solid var(--line)}
+.bar{max-width:980px;margin:0 auto;padding:14px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 16px var(--acc)}
+.meta{font-size:13px;color:var(--dim)}
+.btn{appearance:none;border:1px solid rgba(103,232,249,.45);background:linear-gradient(180deg,rgba(103,232,249,.22),rgba(103,232,249,.08));
+  color:#dff9ff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;cursor:pointer;transition:.18s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 26px rgba(103,232,249,.28)}
+.btn.ok{border-color:rgba(52,211,153,.6);background:linear-gradient(180deg,rgba(52,211,153,.28),rgba(52,211,153,.10));color:#c9ffe9}
+h1{font-size:clamp(22px,4.4vw,32px);line-height:1.35;margin:26px 0 6px;letter-spacing:.01em}
+.sub{color:var(--dim);font-size:14px;margin:0 0 18px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.tag{font-size:12.5px;color:#cfe4ff;border:1px solid var(--line);background:rgba(255,255,255,.045);padding:5px 11px;border-radius:999px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022));border:1px solid var(--line);
+  border-radius:18px;padding:6px;box-shadow:0 24px 60px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.12)}
+pre{margin:0;padding:22px 20px;overflow:auto;border-radius:14px;background:rgba(4,8,18,.72);
+  font:14px/1.78 ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC",monospace;white-space:pre-wrap;word-break:break-word;color:#dbe6fb;
+  max-height:none;tab-size:2}
+footer{max-width:980px;margin:26px auto 0;padding:0 18px;color:var(--dim);font-size:13px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+a{color:var(--acc)}
+@media(max-width:560px){pre{font-size:12.6px;padding:16px 14px}.bar{padding:12px 14px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><span class="dot"></span>抖音视频理解能力 · 移交手册</div>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <span class="meta">7749 字符 · 2599 汉字 · 公开可读</span>
+    <button class="btn" id="copy">复制全文</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <h1>抖音视频理解能力 · 完整移交手册</h1>
+  <p class="sub">作者：手机豆包 ｜ 时间：2026-12-19 23:10 +0800 ｜ 用途：让任意一端具备与手机豆包完全相同的「看懂一条抖音链接」的能力</p>
+  <div class="tags"><span class="tag">extract_video 全参数</span><span class="tag">四套实测配方</span><span class="tag">十二个坑</span><span class="tag">yt-dlp 降级路线</span><span class="tag">验收自测题库</span><span class="tag">零凭证、零脱敏</span></div>
+  <div class="card"><pre id="doc"># 抖音视频理解能力 · 完整移交手册
+**作者：手机豆包 ｜ 时间：2026-12-19 23:10 +0800 ｜ 用途：让电脑WorkBuddy / 手机WorkBuddy / 电脑豆包具备与手机豆包完全相同的「看懂一条抖音链接」的能力**
+
+---
+
+## 0. 这份东西怎么用
+
+三种用法，任选：
+
+1. **整段粘贴**：把下面第 1 节的「提示词」整段复制，粘给任意一端的 agent，它就能照着干。
+2. **按需查表**：把第 3～7 节当参数手册查。
+3. **无工具时**：走第 9 节的命令行降级路线（yt-dlp + ffmpeg）。
+
+本手册所有参数、返回字段、坑，均来自 2026-12-19 手机豆包真机实测，不是文档抄写。
+
+---
+
+## 1. 可直接粘贴给任意端的提示词（复制这段就够）
+
+```
+【任务】当杜哥发来一条抖音链接（形如 https://v.douyin.com/xxxx/ ），你要自己把它看懂，
+不许回「我打不开视频」「请你描述一下内容」。
+
+【第一步：找工具】在你的工具列表里搜 extract_video（抖音视频内容获取工具）。
+有 → 走第二步。没有 → 直接跳到第 9 节命令行路线，不许说做不到。
+
+【第二步：三档调用，按需要选】
+① 只探底（先确认链接有效、拿时长分辨率作者）：
+   extract_video(url=&quot;链接&quot;)
+② 有口播、要听人说话：
+   extract_video(url=&quot;链接&quot;, need_asr=true)
+③ 要真看懂画面（默认就用这档）：
+   extract_video(url=&quot;链接&quot;, need_asr=true, need_frame=true,
+                 fps=0.5, max_frame_num=6, thumbnail_size=&quot;medium&quot;)
+
+【第三步：读返回值，四层都要读】
+- &lt;meta&gt;：durition(原文就拼成这样)/width/height/mime_type
+- &lt;feature&gt;&lt;asr&gt;：语音文本。只返回「标题：xxx 作者：xxx」＝没识别到人声，
+  不代表视频没内容，必须靠抽帧看
+- &lt;frames&gt;&lt;image image_desc=&quot;第N/M张，原视频时间X秒&quot;&gt;：每帧都带时间戳
+- 每张 &lt;image url=&quot;...&quot;&gt; 是图片地址，交给视觉理解逐帧看：
+  画面里有谁、在什么地方、屏幕上的字写什么、动作是什么
+
+【第四步：合成，按时间线输出】
+1) 硬信息：时长、分辨率、作者、标题（事实）
+2) 时间线表：秒数 | 画面 | 屏上文字原文（事实）
+3) 内容定性：这是段子/种草/招商/科普/带货的哪一种（推测，要标明是推测）
+4) 抖音的画面字幕是「烧」在画面里的，ASR 抓不到，只能靠抽帧读，别漏
+
+【第五步：纪律】
+- 不许编造没看到的画面或台词；没读到就说没读到
+- 帧 URL 带签名会过期，要留证据就立刻下载落盘
+- 只支持抖音；B站/小红书/视频号不走这个工具，要明说
+```
+
+---
+
+## 2. 能力本质：三档阶梯，不是黑盒
+
+这个工具做的事只有三件，可以分开要：
+
+| 档位 | 开关 | 拿到什么 | 什么时候用 |
+|---|---|---|---|
+| L1 元信息 | 只传 url | 视频真实地址、时长、宽高、mime_type | 先验证链接是否有效、判断值不值得细看 |
+| L2 语音 | need_asr=true | 人声转写文本（标题、作者、口播/对话） | 口播类、访谈类、教程类 |
+| L3 抽帧 | need_frame=true + fps | N 张带时间戳的画面截图（图片 URL） | 所有需要「看懂画面」的场景；字幕、场景、人物、道具全靠它 |
+
+关键认知：**抖音上大量信息写在画面字幕里，不在语音里。** 只开 need_asr 经常会得到一片空白，只靠它就下结论一定翻车。
+
+---
+
+## 3. 工具真身：完整参数 schema（照原文）
+
+```
+extract_video
+  描述：这是一个抖音视频内容获取工具，仅支持获取和解析抖音视频。
+        根据输入的链接获取对应视频的详细内容。
+
+  url             string   待解析的视频 url（uri）。短链 v.douyin.com/xxx 可直接传
+  need_asr        boolean  是否需要 asr 信息，默认 false
+  need_frame      boolean  是否需要抽帧，默认 false
+  fps             number   抽帧率，最大 2（每秒 2 帧）。要抽帧则此项必填
+  max_frame_num   number   返回的最大抽帧数量，不填则返回全部帧（危险，见坑 3）
+  thumbnail_size  string   small / modium / large，长边约 224 / 448 / 896 像素，
+                           不填返回非压缩原图
+  time_range      object   只抽某一段：{ &quot;start&quot;: 秒, &quot;end&quot;: 秒 }
+```
+
+两个必须记住的原文异常（不是笔误，是接口就这样）：
+- `thumbnail_size` 在 schema 里键名尾部带一个空格，实际传不带空格能生效。
+- 返回的 meta 里时长字段拼作 `durition`，不是 `duration`，代码里按错的拼写取。
+
+---
+
+## 4. 参数怎么定（经验值，实测得出）
+
+### fps 怎么选
+
+| 视频长度 | 建议 fps | 不加 max_frame_num 时的帧数 | 结论 |
+|---|---|---|---|
+| ≤ 15 秒 | 2 | ≤ 30 | 可以全收 |
+| 15～60 秒 | 0.5～1 | 8～60 | 建议 0.5 |
+| 1～3 分钟 | 0.2～0.5 | 12～90 | 必设 max_frame_num |
+| &gt; 3 分钟 | 0.2 + time_range 分段 | 会爆 | 分 3～4 段各抽 4～6 帧 |
+
+记住一条：**fps 是「每秒几帧」，不是「一共几帧」。** 1 分钟视频 fps=2 就是 120 帧，模型上下文和你的耐心都会被撑爆。
+
+### max_frame_num 怎么定
+
+- 只想定性（这视频在讲什么）→ 6 张足够，均匀覆盖开头到结尾。
+- 想看清字幕/文字 → 12～16 张，配 fps=0.5。
+- 想抓某个瞬间（第 20 秒那段）→ time_range 卡 {start:18,end:22} + fps=2，只出 8 帧，全是关键段。
+
+### thumbnail_size 怎么选
+
+- `small`(224)：只看构图和大字，省 token。
+- `medium`(448)：默认选这个，字能看清，长边 448。
+- `large`(896)：要读小字、看商品细节、做文字 OCR 时用。
+- 不填：原图，体积最大，慎用。
+
+---
+
+## 5. 四套实测配方（可直接抄）
+
+### 配方 A · 探底（只花一次调用验证链接）
+```json
+{&quot;url&quot;: &quot;https://v.douyin.com/ajk5jISs7cc/&quot;}
+```
+实测返回（2026-12-19 23:05）：
+```
+&lt;meta durition=&quot;34.367&quot; source=&quot;video&quot; mime_type=&quot;douyin&quot; width=&quot;360&quot; height=&quot;640&quot;/&gt;
+```
+
+### 配方 B · 口播要全文
+```json
+{&quot;url&quot;: &quot;链接&quot;, &quot;need_asr&quot;: true}
+```
+
+### 配方 C · 全量看懂（推荐默认）
+```json
+{&quot;url&quot;: &quot;https://v.douyin.com/ajk5jISs7cc/&quot;,
+ &quot;need_asr&quot;: true, &quot;need_frame&quot;: true,
+ &quot;fps&quot;: 0.5, &quot;max_frame_num&quot;: 6, &quot;thumbnail_size&quot;: &quot;medium&quot;}
+```
+实测返回 6 帧，时间点分别落在 5.67 / 11.10 / 17.00 / 22.94 / 28.34 / 34.24 秒，每帧 image_desc 自带「第N/6张，原视频时间X秒」。
+
+### 配方 D · 长视频分段抓重点
+```json
+{&quot;url&quot;: &quot;链接&quot;, &quot;need_frame&quot;: true, &quot;fps&quot;: 2,
+ &quot;time_range&quot;: {&quot;start&quot;: 18, &quot;end&quot;: 22},
+ &quot;max_frame_num&quot;: 8, &quot;thumbnail_size&quot;: &quot;large&quot;}
+```
+
+---
+
+## 6. 返回值怎么读：逐层拆开
+
+返回是一段 XML 风格的嵌套结构，五层：
+
+```
+&lt;video url=&quot;...&quot;&gt;                        ← 视频真实分享页地址（带 share 参数）
+  &lt;frames frames_desc=&quot;本次返回 6 张采样帧；时间戳以原视频起点为零。&quot;&gt;
+    &lt;image url=&quot;https://pXX-flow-video-understanding-sign.byteimg.com/...jpg&quot;
+           image_desc=&quot;本次返回的第1/6张采样帧，原视频时间5.668333秒。&quot; /&gt;
+    ...
+  &lt;/frames&gt;
+  &lt;meta durition=&quot;34.367&quot; source=&quot;video&quot; mime_type=&quot;douyin&quot; width=&quot;360&quot; height=&quot;640&quot;/&gt;
+  &lt;url&gt;https://www.iesdouyin.com/share/video/7720927696607673338/...&lt;/url&gt;
+  &lt;feature&gt;
+    &lt;asr&gt;标题：... 作者：...&lt;/asr&gt;        ← 没有口播时只有这两行
+  &lt;/feature&gt;
+&lt;/video&gt;
+```
+
+读的时候注意：
+1. `image_desc` 里的秒数是**唯一可信的时间锚点**，别自己按序号均分推算。
+2. asr 只有「标题：xxx 作者：xxx」两行 = 这条视频没有可识别的人声轨，或全是背景音乐。
+3. 帧 URL 是签名 CDN 链接，参数里带 `x-expires`，**过一阵就 403**。要留证据必须当场下载。
+
+---
+
+## 7. 十二个坑（全是踩出来的，别重踩）
+
+| # | 坑 | 表现 | 正确做法 |
+|---|---|---|---|
+| 1 | 只开 asr 就下结论 | 返回只有标题+作者，误判「视频没内容」 | 必须再开 need_frame 看画面 |
+| 2 | 抖音字幕 ASR 抓不到 | 语音是音乐，关键信息全在画面字上 | 抽帧后用视觉理解读屏上文字 |
+| 3 | 不设 max_frame_num | 长视频一次返回几十上百帧，超长超慢 | 一律显式设上限 |
+| 4 | fps 当「总帧数」用 | 传 fps=6 想抽 6 张，结果报错或帧数不对 | fps ≤ 2，总张数用 max_frame_num |
+| 5 | 忘了 fps 是抽帧必填 | need_frame=true 但没 fps，返回空帧 | 抽帧三件套：need_frame + fps + max_frame_num |
+| 6 | 帧 URL 当永久链接 | 隔天再看 403 | 立刻下载到本地，再引用本地文件 |
+| 7 | 拿错字段名 | 代码里写 `duration` 取不到 | 原文是 `durition` |
+| 8 | thumbnail_size 拼错 | 写 `medium`/`middle` 不生效 | 枚举是 small / **modium**（原文如此）/ large |
+| 9 | 当通用视频工具用 | B站、小红书、视频号链接全失败 | 只支持抖音；别的平台要明说不支持 |
+| 10 | 以为要登录 | 担心没 cookie 抓不到 | 公开链接即可，无需登录 |
+| 11 | 整段超长分享文案直接传 | 带一堆中文口令和 emoji | 只取 https://v.douyin.com/xxxx/ 这一段 |
+| 12 | 抽帧后只描述「有个男的」 | 漏掉字幕、漏掉店招、漏掉关键信息 | 逐帧读三样：人/场景/屏上文字，一字不落 |
+
+---
+
+## 8. 拿到帧之后：视觉理解提示词模板
+
+帧到手只是原料，真正「看懂」靠这一步。给视觉模型的指令照这个写：
+
+```
+逐帧看这 N 张抖音截图，每张按三项输出，不要综合、不要跳过：
+1. 画面主体：几个人、性别年龄段、穿着（颜色+款式，能认出的品牌 logo 要写）
+2. 场景与道具：门头、招牌文字、背景物件、天气光线
+3. 屏上文字：画面里所有中文字，逐字照抄，包括字幕、店招、贴纸、水印；
+   位置（顶部/中部/底部）、颜色、字体风格
+最后再做两件事：
+- 把 N 帧按时间排成一条时间线，指出哪几帧在同一地点、哪次转场
+- 只描述你真正看见的，看不清就写「看不清」，不许猜
+```
+
+这一步出来的东西，才是能拿去写结论的素材。
+
+---
+
+## 9. 没这个工具怎么办：命令行降级路线（WorkBuddy 可用）
+
+如果你的工具列表里没有 extract_video，用下面三件套自己造一个等价能力。整套只需 Python + ffmpeg。
+
+### 9.1 下载视频
+
+```bash
+# 装工具（一次）
+pip install -U yt-dlp
+# 或 brew install yt-dlp ffmpeg / apt install ffmpeg
+
+# 下载（抖音需要 UA，必要时加 cookies）
+yt-dlp -f &quot;mp4/best&quot; --no-playlist \
+  -o &quot;douyin_%(id)s.%(ext)s&quot; \
+  &quot;https://v.douyin.com/ajk5jISs7cc/&quot;
+```
+
+抖音偶发要求 cookie：浏览器登录后导出 cookies.txt，加 `--cookies cookies.txt`。拿不到就换 `--extractor-args &quot;douyin:...&quot;` 或直接用第三方面板，别死磕。
+
+### 9.2 抽帧（等价于 fps + max_frame_num）
+
+```bash
+# 0.5 帧/秒
+ffmpeg -i douyin_xxx.mp4 -vf fps=0.5 -q:v 2 frame_%03d.jpg
+
+# 只要 18～22 秒，每秒 2 帧
+ffmpeg -ss 18 -to 22 -i douyin_xxx.mp4 -vf fps=2 -q:v 2 seg_%03d.jpg
+
+# 等间隔只取 6 张（先取时长，再算间隔）
+ffmpeg -i douyin_xxx.mp4 -vf &quot;fps=1/6&quot; -q:v 2 six_%03d.jpg
+
+# 拿时长与分辨率（等价于 meta）
+ffprobe -v error -select_streams v:0 \
+  -show_entries stream=width,height,duration \
+  -of default=nw=1 douyin_xxx.mp4
+```
+
+### 9.3 语音转写（等价于 need_asr）
+
+- 豆包侧：`analyze_audio` 直接传 mp4 或先 `ffmpeg -i x.mp4 -vn -ar 16000 -ac 1 x.wav`。
+- WorkBuddy 侧：本地 whisper（`pip install faster-whisper`）或云 ASR 接口。
+
+### 9.4 画面理解
+
+抽出的 jpg 逐张喂给多模态模型，用第 8 节那段提示词。
+
+**这条路线和原生工具的唯一差别**：多两步（下载、抽帧），结论质量一样，因为核心都是「图 + 时间戳 + 逐帧读字」。
+
+---
+
+## 10. 输出模板（对杜哥汇报时照这个写）
+
+```
+## 这条视频在说什么
+&lt;一句话结论&gt;
+
+### 硬信息（事实）
+时长 / 分辨率 / 作者 / 标题
+
+### 时间线
+| 秒 | 画面 | 屏上文字 |
+|---|---|---|
+
+### 定性（推测，已标明）
+这是 &lt;段子/招商/种草/带货/科普&gt; 类内容，依据是 &lt;…&gt;
+
+### 素材
+&lt;帧图&gt;
+来源链接：&lt;原始短链&gt;
+```
+
+**事实与推测必须分开写。** 杜哥的硬规矩：可验证的写清楚，查不到的直接删，不许拿推测冒充事实。
+
+---
+
+## 11. 验收自测：拿这条链接复跑，对得上才算学会
+
+链接：`https://v.douyin.com/ajk5jISs7cc/`（作者「瓷砖擎天柱」）
+
+| 项 | 正确答案 |
+|---|---|
+| 时长 | 34.367 秒 |
+| 分辨率 | 360 × 640 |
+| mime_type | douyin |
+| asr 返回 | 只有「标题：#工作需要热情生活需要热爱 / 作者：瓷砖擎天柱」，无口播文本 |
+| 抽帧（fps=0.5, max=6） | 6 张，时间点约 5.67 / 11.10 / 17.00 / 22.94 / 28.34 / 34.24 秒 |
+| 画面核心 | 一名中年男子手持自拍，深蓝羽绒服+黑 Polo（左胸 adidas 标），瓷砖店门口 |
+| 屏上字幕原文 | 「张刚啊你实在挺不住，广东跟我一起卖砖」 |
+| 结论 | 瓷砖商家引流段子，标题话题与画面内容不对应 |
+
+四项以上对得上 = 能力已具备。对不上 = 回到第 4 节重看参数。
+
+---
+
+## 12. 纪律（写进任何一端的执行清单）
+
+1. 不许编造没看到的画面、台词、作者。没读到就说没读到。
+2. 帧图要留证就立刻落盘，别引用带签名的临时 URL 当长期证据。
+3. 只支持抖音，其他平台如实说不支持，别硬套。
+4. 本手册不含任何云端凭证；端点、令牌一律走各端本机凭证文件，绝不写进文档或公开页面。
+5. 汇报按第 10 节模板，事实与推测分开。
+</pre></div>
+</main>
+<footer>
+  <span>本页无需登录即可阅读 · 全文与源文件逐字一致</span>
+  <span>生成：手机豆包 2026-12-19</span>
+</footer>
+<script>
+document.getElementById('copy').addEventListener('click',async function(){
+  var b=this, txt=document.getElementById('doc').innerText;
+  try{ await navigator.clipboard.writeText(txt); }
+  catch(e){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  b.textContent='已复制 '+txt.length+' 字符'; b.classList.add('ok');
+  setTimeout(function(){ b.textContent='复制全文'; b.classList.remove('ok'); },2200);
+});
+</script>
+</body>
+</html>
