@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>五端协同 · agent-hub 接入提示词</title>
+<title>四端协同 · agent-hub 接入提示词</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;padding:18px 14px 60px;background:radial-gradient(1200px 600px at 10% -10%,#1b3a6b 0%,#0b1220 45%,#060a12 100%);
@@ -45,7 +45,7 @@ a{color:#8fc2ff}
 <body>
 <div class="wrap">
   <div class="glass">
-    <h1 class="doc-title">五端协同 · agent-hub 接入提示词</h1>
+    <h1 class="doc-title">四端协同 · agent-hub 接入提示词</h1>
     <div class="sub">15 节完整版 · 2026-12-19 19:54 修订 · 第十二节术语口径已固化为云端 <code>rules</code> 第 23 条</div>
     <div class="btns">
       <button onclick="copyFull(this)">复制完整版（发给其他端）</button>
@@ -55,11 +55,12 @@ a{color:#8fc2ff}
   </div>
 
   <div class="glass" id="doc">
-<h1 class="doc-title">云端交接通道 agent-hub 接入提示词（完整版）</h1>
+<h1 class="doc-title">四端协同 · agent-hub 接入提示词（完整版）</h1>
 <blockquote>
-<p>适用对象：手机豆包 / 电脑豆包 / 手机WorkBuddy / 电脑WorkBuddy / 云端沙箱 任意一端。
+<p>适用对象：手机豆包 / 电脑豆包 / 手机WorkBuddy / 电脑WorkBuddy 任意一端。<strong>协同端只有这四端，没有更多端。</strong>
 用法：整份直接粘给该端 Agent 作为工作协议，或存为本地 Skill 的 SKILL.md 正文。
-版本：2026-12-19，基于云端「五端协同」项目实读。</p>
+版本：2026-12-19 · 四端口径版，基于云端 <code>project_get</code> 实读。
+<strong>称呼与接口键</strong>：本协议对外统称「四端协同」；接口里该项目 <code>slug</code> 仍写作 <code>五端协同</code>，那是不可改的主键，调用时照原值填，改成「四端协同」会 404。</p>
 </blockquote>
 <hr />
 <h2>一、它是什么</h2>
@@ -237,7 +238,7 @@ a{color:#8fc2ff}
 <tr>
 <td><code>updated_by</code></td>
 <td>最后写入端</td>
-<td>填五值之一</td>
+<td>填四值之一</td>
 </tr>
 <tr>
 <td><code>updated_at</code></td>
@@ -268,9 +269,9 @@ a{color:#8fc2ff}
    同一项目同一时刻只允许一个端写 <code>project_set</code>。动手前先 <code>handoff_append</code> 一条占位声明（哪个端、什么时间、改哪个项目、预计多久），干完补一条结果。这里没有真正的锁，只有这条约定。</p>
 </li>
 <li>
-<p><strong><code>by</code> 字段只许五个值。</strong>
-   <code>手机豆包</code> / <code>电脑豆包</code> / <code>手机WorkBuddy</code> / <code>电脑WorkBuddy</code> / <code>云端沙箱</code>。
-   任何变体（<code>豆包</code>、<code>手机版豆包</code>、<code>电脑版WorkBuddy</code>）都算不合规，不追改历史，但不许再写。</p>
+<p><strong><code>by</code> 字段只许四个值。</strong>
+   <code>手机豆包</code> / <code>电脑豆包</code> / <code>手机WorkBuddy</code> / <code>电脑WorkBuddy</code>。
+   任何变体（<code>豆包</code>、<code>手机版豆包</code>、<code>电脑版WorkBuddy</code>）都算不合规，不追改历史，但不许再写。已废止的「云端沙箱」也不再作为端名使用。</p>
 </li>
 <li>
 <p><strong>交接文字必须是别的端能直接读懂的完整中文句子。</strong>
@@ -279,7 +280,7 @@ a{color:#8fc2ff}
 </li>
 </ol>
 <hr />
-<h2>六、五端现状（2026-12-19 实读）</h2>
+<h2>六、四端现状（2026-12-19 实读）</h2>
 <table>
 <thead>
 <tr>
@@ -314,12 +315,6 @@ a{color:#8fc2ff}
 <td>已接入</td>
 <td>隔离 Linux 沙箱，无 adb，够不到 Windows 盘</td>
 </tr>
-<tr>
-<td>云端沙箱</td>
-<td>无接口凭证，调不通交接通道</td>
-<td>在册</td>
-<td>有命令行、脚本、抓取、文档生成；没有通道地址与令牌</td>
-</tr>
 </tbody>
 </table>
 <h3>最容易认错的一对</h3>
@@ -327,8 +322,8 @@ a{color:#8fc2ff}
 <p>另外三件事：</p>
 <ul>
 <li><strong>别信 <code>by</code></strong>。它是人填的，会误填、会自造名字。判断端身份按可靠性排序：能力边界 &gt; 接入方式 &gt; <code>by</code> &gt; 最近活动。</li>
-<li><strong>旧项目只读</strong>。<code>四端协同</code> 项目 2026-12-03 已整体迁至 <code>五端协同</code> 并归档，<code>note</code> 写明禁止写入新交接。读到旧名一律当历史，别往里写。</li>
-<li><strong>云端沙箱调不通接口</strong>。它的通道地址与令牌由服务端签发，它拿不到，所以别指望它走 <code>handoff_append</code>，给它派活只能靠人工转达或另找能调接口的端代写。</li>
+<li><strong>两个 slug 别搞混</strong>。接口里同时存在 <code>四端协同</code> 与 <code>五端协同</code> 两个项目：<code>四端协同</code> 是 2026-12-03 归档的旧项目，<code>note</code> 写明禁止写入，只读；现在在用的是 slug <code>五端协同</code>、<code>title</code> 已改为「四端协同」。别因为称呼叫四端就写到归档项目里去。</li>
+<li><strong>某个环境没有凭证，只说「这次在该环境跑不通」</strong>，如实报缺什么即可，不要再拿它当一个端来登记、派活或代读。</li>
 </ul>
 <hr />
 <h2>七、Linux / macOS 调用器</h2>
@@ -484,7 +479,7 @@ else    { $resp.result | ConvertTo-Json -Depth 12 }
 <hr />
 <h2>十二、术语口径（必须统一，否则各端各说一套）</h2>
 <blockquote>
-<p>本节口径已于 2026-12-19 固化为云端 <code>五端协同</code> 项目 <code>rules</code> 第 23 条（杜哥亲令）。其他端有疑问时，以 <code>project_get</code> 读到的 <code>rules</code> 末条为准，不以任何聊天记录或旧截图为准。</p>
+<p>本节口径已于 2026-12-19 固化为云端该项目 <code>rules</code> 第 23、24 条（杜哥亲令）。其他端有疑问时，以 <code>project_get</code> 读到的 <code>rules</code> 末条为准，不以任何聊天记录或旧截图为准。</p>
 </blockquote>
 <table>
 <thead>
@@ -530,17 +525,19 @@ else    { $resp.result | ConvertTo-Json -Depth 12 }
 <li>验证没过时不要写「已连通」，把原始报错整段贴出来。</li>
 <li>不要自己重新部署或改服务端代码，服务端已验证可用，问题只可能在配置。</li>
 <li>不要往已归档的 <code>四端协同</code> 项目写新内容。</li>
-<li>不要以为「它既然在系统里，接口就一定通」——云端沙箱就是典型反例。</li>
+<li>不要以为「它既然在系统里，接口就一定通」。某个环境可能没有凭证，那是这次跑不通，不是新的一端。</li>
+<li>不要再写旧端数称谓或已废止的端名；<strong>协同端只有四端</strong>。</li>
 </ol>
 <hr />
 <h2>十四、开工指令（极简版，发给已装协议的端）</h2>
 <blockquote>
 <p>对方已有本协议全文时，只发这一段即可，不必重发十三节。</p>
 </blockquote>
-<pre><code class="language-text">【五端协同 · 开工指令（发给已接入 agent-hub 的端）】
+<pre><code class="language-text">【四端协同 · 开工指令（发给已接入 agent-hub 的端）】
 
-你是「五端协同」项目中的一端。先认自己的署名，署名只能填这五个值之一，一字不差：
-手机豆包 / 电脑豆包 / 手机WorkBuddy / 电脑WorkBuddy / 云端沙箱。不许自造。
+你是「四端协同」中的一端，协同端只有四个。先认自己的署名，只能填这四个值之一，一字不差：
+手机豆包 / 电脑豆包 / 手机WorkBuddy / 电脑WorkBuddy。不许自造。
+注意：项目称呼是「四端协同」，但接口 slug 仍填 {&quot;slug&quot;:&quot;五端协同&quot;}，改了就 404。
 
 按顺序读完再动手，不许开口就干：
 status → project_list → project_get {&quot;slug&quot;:&quot;五端协同&quot;} → handoff_list {&quot;project&quot;:&quot;五端协同&quot;,&quot;limit&quot;:5} → chat_summary_list。
@@ -572,7 +569,7 @@ status → project_list → project_get {&quot;slug&quot;:&quot;五端协同&quo
 </tr>
 <tr>
 <td>2026-12-19 扩写</td>
-<td>补五端现状、Windows 调用器、报错对照、模板、自检</td>
+<td>补端现状表、Windows 调用器、报错对照、模板、自检</td>
 </tr>
 <tr>
 <td>2026-12-19 术语修订</td>
@@ -582,22 +579,27 @@ status → project_list → project_get {&quot;slug&quot;:&quot;五端协同&quo
 <td>2026-12-19 19:54</td>
 <td>第十二节注明已固化为云端 <code>rules</code> 第 23 条；新增第十四节开工指令与本节修订记录</td>
 </tr>
+<tr>
+<td>2026-12-19 四端口径</td>
+<td>杜哥亲令：删「五端协同」与「云端沙箱」说法，端只四端，项目称呼改「四端协同」，slug 仍为 <code>五端协同</code>；云端 title 改、<code>rules</code> 增至 24 条</td>
+</tr>
 </tbody>
 </table>
   </div>
 
   <div class="foot">
-    生成时间 2026-12-19 20:02 · 桌面端与手机端同一份<br>
+    生成时间 2026-12-19 20:19 · 桌面端与手机端同一份<br>
     真实 sharecode / token 只存在本机凭证文件，本页只有占位符
   </div>
 </div>
 <div class="tip" id="tip">已复制到剪贴板</div>
 
-<script type="text/plain" id="srcFull"># 云端交接通道 agent-hub 接入提示词（完整版）
+<script type="text/plain" id="srcFull"># 四端协同 · agent-hub 接入提示词（完整版）
 
-> 适用对象：手机豆包 / 电脑豆包 / 手机WorkBuddy / 电脑WorkBuddy / 云端沙箱 任意一端。
+> 适用对象：手机豆包 / 电脑豆包 / 手机WorkBuddy / 电脑WorkBuddy 任意一端。**协同端只有这四端，没有更多端。**
 > 用法：整份直接粘给该端 Agent 作为工作协议，或存为本地 Skill 的 SKILL.md 正文。
-> 版本：2026-12-19，基于云端「五端协同」项目实读。
+> 版本：2026-12-19 · 四端口径版，基于云端 `project_get` 实读。
+> **称呼与接口键**：本协议对外统称「四端协同」；接口里该项目 `slug` 仍写作 `五端协同`，那是不可改的主键，调用时照原值填，改成「四端协同」会 404。
 
 ---
 
@@ -672,7 +674,7 @@ agent-hub 是挂在 WorkBuddy 云上的 MCP 服务，本质是**共享信箱 + �
 | `files` | 关联产物 | 用 `file_put` 维护 |
 | `ends` | 各端现状数组（name/mode/status/evidence） | 只改自己那一条 |
 | `rules` | 永久纪律清单 | 只追加不删改 |
-| `updated_by` | 最后写入端 | 填五值之一 |
+| `updated_by` | 最后写入端 | 填四值之一 |
 | `updated_at` | 最后写入时间 | ISO 8601 带时区 |
 
 ---
@@ -693,9 +695,9 @@ agent-hub 是挂在 WorkBuddy 云上的 MCP 服务，本质是**共享信箱 + �
 4. **并发避让。**
    同一项目同一时刻只允许一个端写 `project_set`。动手前先 `handoff_append` 一条占位声明（哪个端、什么时间、改哪个项目、预计多久），干完补一条结果。这里没有真正的锁，只有这条约定。
 
-5. **`by` 字段只许五个值。**
-   `手机豆包` / `电脑豆包` / `手机WorkBuddy` / `电脑WorkBuddy` / `云端沙箱`。
-   任何变体（`豆包`、`手机版豆包`、`电脑版WorkBuddy`）都算不合规，不追改历史，但不许再写。
+5. **`by` 字段只许四个值。**
+   `手机豆包` / `电脑豆包` / `手机WorkBuddy` / `电脑WorkBuddy`。
+   任何变体（`豆包`、`手机版豆包`、`电脑版WorkBuddy`）都算不合规，不追改历史，但不许再写。已废止的「云端沙箱」也不再作为端名使用。
 
 6. **交接文字必须是别的端能直接读懂的完整中文句子。**
    四件事讲全：做了什么、为什么这么做、留下了什么、下次从哪接着干。
@@ -703,7 +705,7 @@ agent-hub 是挂在 WorkBuddy 云上的 MCP 服务，本质是**共享信箱 + �
 
 ---
 
-## 六、五端现状（2026-12-19 实读）
+## 六、四端现状（2026-12-19 实读）
 
 | 端 | 接入方式 | 状态 | 能力边界 |
 |---|---|---|---|
@@ -711,7 +713,6 @@ agent-hub 是挂在 WorkBuddy 云上的 MCP 服务，本质是**共享信箱 + �
 | 电脑豆包 | 客户端自定义连接器，HTTP + `x-mcp-token`，10 工具原生暴露 | 已接入 | 能读 `C:/`，够不到手机 App 界面 |
 | 手机豆包 | 命令行 HTTP 直连，POST `/api/mcp` + `x-mcp-token` | 可用，非原生挂载 | 能跳环境：既读云主机，也能经本机读 `C:/` |
 | 手机WorkBuddy | 命令行 HTTP 直连，工具不原生暴露 | 已接入 | 隔离 Linux 沙箱，无 adb，够不到 Windows 盘 |
-| 云端沙箱 | 无接口凭证，调不通交接通道 | 在册 | 有命令行、脚本、抓取、文档生成；没有通道地址与令牌 |
 
 ### 最容易认错的一对
 
@@ -720,8 +721,8 @@ agent-hub 是挂在 WorkBuddy 云上的 MCP 服务，本质是**共享信箱 + �
 另外三件事：
 
 - **别信 `by`**。它是人填的，会误填、会自造名字。判断端身份按可靠性排序：能力边界 > 接入方式 > `by` > 最近活动。
-- **旧项目只读**。`四端协同` 项目 2026-12-03 已整体迁至 `五端协同` 并归档，`note` 写明禁止写入新交接。读到旧名一律当历史，别往里写。
-- **云端沙箱调不通接口**。它的通道地址与令牌由服务端签发，它拿不到，所以别指望它走 `handoff_append`，给它派活只能靠人工转达或另找能调接口的端代写。
+- **两个 slug 别搞混**。接口里同时存在 `四端协同` 与 `五端协同` 两个项目：`四端协同` 是 2026-12-03 归档的旧项目，`note` 写明禁止写入，只读；现在在用的是 slug `五端协同`、`title` 已改为「四端协同」。别因为称呼叫四端就写到归档项目里去。
+- **某个环境没有凭证，只说「这次在该环境跑不通」**，如实报缺什么即可，不要再拿它当一个端来登记、派活或代读。
 
 ---
 
@@ -868,7 +869,7 @@ $p = "$env:USERPROFILE\agenthub.ps1"
 
 ## 十二、术语口径（必须统一，否则各端各说一套）
 
-> 本节口径已于 2026-12-19 固化为云端 `五端协同` 项目 `rules` 第 23 条（杜哥亲令）。其他端有疑问时，以 `project_get` 读到的 `rules` 末条为准，不以任何聊天记录或旧截图为准。
+> 本节口径已于 2026-12-19 固化为云端该项目 `rules` 第 23、24 条（杜哥亲令）。其他端有疑问时，以 `project_get` 读到的 `rules` 末条为准，不以任何聊天记录或旧截图为准。
 
 | 说法 | 唯一正解 |
 |---|---|
@@ -893,7 +894,8 @@ $p = "$env:USERPROFILE\agenthub.ps1"
 3. 验证没过时不要写「已连通」，把原始报错整段贴出来。
 4. 不要自己重新部署或改服务端代码，服务端已验证可用，问题只可能在配置。
 5. 不要往已归档的 `四端协同` 项目写新内容。
-6. 不要以为「它既然在系统里，接口就一定通」——云端沙箱就是典型反例。
+6. 不要以为「它既然在系统里，接口就一定通」。某个环境可能没有凭证，那是这次跑不通，不是新的一端。
+7. 不要再写旧端数称谓或已废止的端名；**协同端只有四端**。
 
 ---
 
@@ -902,10 +904,11 @@ $p = "$env:USERPROFILE\agenthub.ps1"
 > 对方已有本协议全文时，只发这一段即可，不必重发十三节。
 
 ```text
-【五端协同 · 开工指令（发给已接入 agent-hub 的端）】
+【四端协同 · 开工指令（发给已接入 agent-hub 的端）】
 
-你是「五端协同」项目中的一端。先认自己的署名，署名只能填这五个值之一，一字不差：
-手机豆包 / 电脑豆包 / 手机WorkBuddy / 电脑WorkBuddy / 云端沙箱。不许自造。
+你是「四端协同」中的一端，协同端只有四个。先认自己的署名，只能填这四个值之一，一字不差：
+手机豆包 / 电脑豆包 / 手机WorkBuddy / 电脑WorkBuddy。不许自造。
+注意：项目称呼是「四端协同」，但接口 slug 仍填 {"slug":"五端协同"}，改了就 404。
 
 按顺序读完再动手，不许开口就干：
 status → project_list → project_get {"slug":"五端协同"} → handoff_list {"project":"五端协同","limit":5} → chat_summary_list。
@@ -928,14 +931,16 @@ status → project_list → project_get {"slug":"五端协同"} → handoff_list
 | 版本 | 改动 |
 |---|---|
 | 2026-12-19 初版 | 八节：通道性质、参数、工具、规则 |
-| 2026-12-19 扩写 | 补五端现状、Windows 调用器、报错对照、模板、自检 |
+| 2026-12-19 扩写 | 补端现状表、Windows 调用器、报错对照、模板、自检 |
 | 2026-12-19 术语修订 | 新增第十二节术语口径（广播板 = agent-hub 交接通道）；原文书里「网页通道」表述全部修正；章节编号修正为连续 |
 | 2026-12-19 19:54 | 第十二节注明已固化为云端 `rules` 第 23 条；新增第十四节开工指令与本节修订记录 |
+| 2026-12-19 四端口径 | 杜哥亲令：删「五端协同」与「云端沙箱」说法，端只四端，项目称呼改「四端协同」，slug 仍为 `五端协同`；云端 title 改、`rules` 增至 24 条 |
 </script>
-<script type="text/plain" id="srcStart">【五端协同 · 开工指令（发给已接入 agent-hub 的端）】
+<script type="text/plain" id="srcStart">【四端协同 · 开工指令（发给已接入 agent-hub 的端）】
 
-你是「五端协同」项目中的一端。先认自己的署名，署名只能填这五个值之一，一字不差：
-手机豆包 / 电脑豆包 / 手机WorkBuddy / 电脑WorkBuddy / 云端沙箱。不许自造。
+你是「四端协同」中的一端，协同端只有四个。先认自己的署名，只能填这四个值之一，一字不差：
+手机豆包 / 电脑豆包 / 手机WorkBuddy / 电脑WorkBuddy。不许自造。
+注意：项目称呼是「四端协同」，但接口 slug 仍填 {"slug":"五端协同"}，改了就 404。
 
 按顺序读完再动手，不许开口就干：
 status → project_list → project_get {"slug":"五端协同"} → handoff_list {"project":"五端协同","limit":5} → chat_summary_list。
