@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>飞书授权回调 · 取 code</title>
+<style>
+:root{--bg:#070b16;--ink:#e8eefc;--dim:#93a3c4;--acc:#67e8f9;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:28px 16px 60px;color:var(--ink);font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+background:radial-gradient(900px 500px at 15% -10%,rgba(103,232,249,.18),transparent 60%),radial-gradient(700px 460px at 90% 0%,rgba(167,139,250,.16),transparent 62%),var(--bg)}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:23px;margin:6px 0 4px}
+.sub{color:var(--dim);font-size:14px;margin:0 0 20px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.k{font-size:12.5px;letter-spacing:.06em;color:var(--acc);text-transform:uppercase;margin:0 0 6px}
+.val{font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:rgba(4,8,18,.75);border:1px solid var(--line);
+border-radius:12px;padding:14px;word-break:break-all;white-space:pre-wrap;min-height:22px}
+button{appearance:none;margin-top:12px;border:1px solid rgba(103,232,249,.45);background:linear-gradient(180deg,rgba(103,232,249,.24),rgba(103,232,249,.08));
+color:#dff9ff;font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;cursor:pointer}
+button.ok{border-color:rgba(52,211,153,.6);background:linear-gradient(180deg,rgba(52,211,153,.3),rgba(52,211,153,.1));color:#c9ffe9}
+.block{margin-bottom:18px}
+.tip{font-size:13.5px;color:var(--dim);margin:14px 0 0;border-left:3px solid rgba(103,232,249,.5);padding-left:12px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>飞书授权回调</h1>
+<p class="sub">这一页只在本机读取地址栏参数，不向任何服务器发送。code 5 分钟内有效，且只能用一次。</p>
+<div class="card">
+  <div class="block"><p class="k">code</p><div class="val" id="code">（地址栏里没有 code）</div><button id="bc">复制 code</button></div>
+  <div class="block"><p class="k">state</p><div class="val" id="state">（无）</div></div>
+  <div class="block"><p class="k">完整地址</p><div class="val" id="full"></div><button id="bu">复制完整地址</button></div>
+  <p class="tip">拿到 code 后立刻发给手机豆包换令牌，别超过 5 分钟，也别刷新页面重试第二次授权。</p>
+</div>
+</div>
+<script>
+var q=new URLSearchParams(location.search), c=q.get('code')||'', s=q.get('state')||'';
+document.getElementById('code').textContent = c || '（地址栏里没有 code，看看是否授权未完成或被浏览器拦了）';
+document.getElementById('state').textContent = s || '（无）';
+document.getElementById('full').textContent = location.href;
+function bind(id,txt,get){document.getElementById(id).addEventListener('click',async function(){var b=this,v=get();try{await navigator.clipboard.writeText(v);}catch(e){var t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}b.textContent='已复制';b.classList.add('ok');setTimeout(function(){b.textContent=txt;b.classList.remove('ok');},1800);});}
+bind('bc','复制 code',function(){return c;});
+bind('bu','复制完整地址',function(){return location.href;});
+</script>
+</body></html>
