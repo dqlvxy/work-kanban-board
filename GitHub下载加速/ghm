@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# ghm —— GitHub 全链路加速开关（git 克隆 / 全局镜像 / 镜像体检）
+# 子命令:
+#   ghm on            开启 git 全局镜像（clone/fetch 走加速，push 前请 off）
+#   ghm off           关闭，恢复直连
+#   ghm status        查看当前状态
+#   ghm test          实测镜像池可用性与速度，输出排序结果
+#   ghm clone <仓库> [目录]   镜像克隆，并自动把 origin 还原为原始 GitHub 地址
+set -uo pipefail
+
+MIRROR_PRIMARY="https://gh-proxy.com"
+MIRRORS=(
+  "https://gh-proxy.com"
+  "https://ghproxy.net"
+  "https://gh-proxy.net"
+)
+KEY="url.${MIRROR_PRIMARY}/https://github.com/.insteadOf"
+
+cmd_on() {
+  git config --global "$KEY" "https://github.com/"
+  echo "已开启：https://github.com/ → ${MIRROR_PRIMARY}/https://github.com/"
+  echo "提示：push 前执行 ghm off，或用 ghm clone 克隆（clone 后已自动还原 origin）。"
+}
+
+cmd_off() {
+  git config --global --unset-all "$KEY" 2>/dev/null || true
+  # 清理历史残留的其他镜像重写
+  for m in "${MIRRORS[@]}"; do
+    git config --global --unset-all "url.${m}/https://github.com/.insteadOf" 2>/dev/null || true
+  done
+  echo "已关闭 git 全局镜像，恢复直连。"
+}
+
+cmd_status() {
+  local found=0 line
+  while IFS= read -r line; do
+    case "$line" in
+      url.*insteadof*) echo "生效中: $line"; found=1 ;;
+    esac
+  done < <(git config --global --list 2>/dev/null)
+  [ "$found" -eq 0 ] && echo "当前为直连模式（未启用任何镜像重写）。"
+  echo "镜像池: ${MIRRORS[*]}"
+}
+
+cmd_test() {
+  local probe="https://github.com/octocat/Hello-World/archive/refs/heads/master.tar.gz"
+  local m t code size
+  echo "镜像体检（探测文件 Hello-World/master.tar.gz，258 字节）"
+  printf '%-28s %-8s %-10s %s\n' "镜像" "状态码" "耗时" "结论"
+  for m in "${MIRRORS[@]}"; do
+    read -r code t size < <(curl -sSL -o /dev/null -w "%{http_code} %{time_total} %{size_download}" --max-time 20 "$m/$probe" 2>/dev/null)
+    local verdict="可用"
+    if [ "$code" != "200" ]; then
+      verdict="不可用(状态码${code:-000})"
+    elif [ "${size:-0}" -lt 100 ]; then
+      verdict="异常(内容过小)"
+    fi
+    printf '%-28s %-8s %-10s %s\n' "$m" "${code:-000}" "${t:-0}s" "$verdict"
+  done
+  echo
+  echo "直连对照:"; curl -sSL -o /dev/null -w "  github.com 探测 %{http_code} %{time_total}s\n" --max-time 20 "$probe" 2>&1 || echo "  直连失败"
+}
+
+cmd_clone() {
+  local repo="$1" dir="${2:-}"
+  local url="$repo"
+  case "$url" in
+    http*) : ;;
+    *) url="https://github.com/${repo%/}.git" ;;
+  esac
+  local name; name="$(basename "${url%.git}")"
+  [ -z "$dir" ] && dir="$name"
+  echo "镜像克隆: ${url} → ${dir}"
+  git clone "$MIRROR_PRIMARY/${url}" "$dir" || { echo "镜像克隆失败，回落直连"; git clone "$url" "$dir" || return 1; }
+  ( cd "$dir" && git remote set-url origin "$url" ) && echo "origin 已还原为: $url"
+}
+
+case "${1:-}" in
+  on) cmd_on ;;
+  off) cmd_off ;;
+  status|"") cmd_status ;;
+  test) cmd_test ;;
+  clone) shift; [ $# -lt 1 ] && { echo "用法: ghm clone <仓库或URL> [目录]" >&2; exit 1; }; cmd_clone "$@" ;;
+  -h|--help|help) sed -n '2,9p' "$0" ;;
+  *) echo "未知子命令: $1（可用: on/off/status/test/clone）" >&2; exit 1 ;;
+esac
