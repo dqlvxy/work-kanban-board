@@ -1,0 +1,124 @@
+#!/usr/bin/env bash
+# ghdl —— GitHub 下载加速器（命令行工具）
+# 用法:
+#   ghdl <github-url> [-o 输出文件] [-q]
+#   ghdl -f urls.txt            # 批量下载，每行一个 URL
+# 特性: 多镜像自动择优、断点续传、失败自动回落直连
+set -uo pipefail
+
+# 镜像池（按实测速度排序，可用 ghm test 复核）
+MIRRORS=(
+  "https://gh-proxy.com"
+  "https://ghproxy.net"
+  "https://gh-proxy.net"
+)
+
+QUIET=0
+OUT=""
+BATCH=""
+URLS=()
+
+usage() {
+  cat <<'EOF'
+ghdl —— GitHub 下载加速器
+
+用法:
+  ghdl <URL>                 下载到当前目录（沿用远端文件名）
+  ghdl <URL> -o 文件名        指定输出文件名
+  ghdl <URL> -q              静默模式
+  ghdl -f 链接列表.txt        批量下载（每行一个 URL，# 开头为注释）
+
+支持域名: github.com / raw.githubusercontent.com / codeload.github.com
+          / objects.githubusercontent.com / gist.githubusercontent.com / api.github.com
+说明: 自动遍历镜像池择优下载，全部失败则回落直连。
+EOF
+}
+
+# 判断是否需要加速（GitHub 域）
+needs_mirror() {
+  case "$1" in
+    *github.com*|*githubusercontent.com*|*githubassets.com*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+# 从 URL 推导文件名
+guess_name() {
+  local u="${1%%\?*}"
+  u="${u%/}"
+  local n="${u##*/}"
+  echo "${n:-download.bin}"
+}
+
+fetch() {
+  local url="$1" out="$2" mirror="$3"
+  local -a args=(-fL --retry 3 --retry-delay 1 -C - --connect-timeout 15)
+  [ "$QUIET" -eq 1 ] || args+=(--progress-bar)
+  [ "$QUIET" -eq 1 ] && args+=(-sS) || args+=(-S)
+  if [ -n "$out" ]; then
+    curl "${args[@]}" -o "$out" "$mirror/$url"
+  else
+    curl "${args[@]}" -O "$mirror/$url"
+  fi
+}
+
+download_one() {
+  local url="$1" out="${2:-}"
+  local name; name="$(guess_name "$url")"
+  [ -z "$out" ] && out="$name"
+
+  # 已经带镜像前缀或非 GitHub 链接，直连
+  if ! needs_mirror "$url"; then
+    fetch "$url" "$out" ""
+    return $?
+  fi
+
+  local m
+  for m in "${MIRRORS[@]}"; do
+    [ "$QUIET" -eq 1 ] || printf '\033[36m[镜像] %s\033[0m\n' "$m"
+    if fetch "$url" "$out" "$m"; then
+      [ "$QUIET" -eq 1 ] || printf '\033[32m[完成] %s\033[0m\n' "$out"
+      return 0
+    fi
+    [ "$QUIET" -eq 1 ] || printf '\033[33m[跳过] %s 不通，换下一个\033[0m\n' "$m"
+  done
+
+  [ "$QUIET" -eq 1 ] || printf '\033[33m[回落] 镜像全失败，尝试直连\033[0m\n'
+  fetch "$url" "$out" ""
+}
+
+main() {
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      -o) OUT="$2"; shift 2 ;;
+      -q) QUIET=1; shift ;;
+      -f) BATCH="$2"; shift 2 ;;
+      -h|--help) usage; exit 0 ;;
+      *) URLS+=("$1"); shift ;;
+    esac
+  done
+
+  if [ -n "$BATCH" ]; then
+    [ -f "$BATCH" ] || { echo "找不到列表文件: $BATCH" >&2; exit 1; }
+    while IFS= read -r line; do
+      line="$(printf '%s' "$line" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+      [ -z "$line" ] && continue
+      case "$line" in \#*) continue ;; esac
+      download_one "$line" "" || echo "[失败] $line" >&2
+    done < "$BATCH"
+    exit 0
+  fi
+
+  if [ ${#URLS[@]} -eq 0 ]; then usage; exit 1; fi
+  # 多 URL 时 -o 只用于最后一个，其余沿用原名
+  local i last=$(( ${#URLS[@]} - 1 ))
+  for i in "${!URLS[@]}"; do
+    if [ "$i" -eq "$last" ]; then
+      download_one "${URLS[$i]}" "$OUT"
+    else
+      download_one "${URLS[$i]}" ""
+    fi || true
+  done
+}
+
+main "$@"
