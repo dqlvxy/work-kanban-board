@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-24 19:21",
+  "updated": "2026-12-24 21:34",
   "round": 0,
   "bossCount": 69,
-  "newCount": 2,
+  "newCount": 3,
   "snapshotCount": 20,
   "snapshotDate": "2026-11-11",
   "newDays": 1,
   "perCity": 120,
-  "evicted": 233,
+  "evicted": 247,
   "jobs": [
     {
       "id": 1,
@@ -41,8 +41,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -227,8 +227,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -263,8 +263,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -299,8 +299,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -335,8 +335,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -371,8 +371,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -407,8 +407,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -443,8 +443,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -479,8 +479,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -515,8 +515,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -551,8 +551,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -587,8 +587,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -623,8 +623,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -659,8 +659,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -695,8 +695,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -731,8 +731,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -767,8 +767,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -803,8 +803,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -839,8 +839,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -900,8 +900,8 @@
       "link": "https://www.liepin.com/job/1987006973.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-03 14:46",
       "isNew": false,
       "stale": false,
@@ -1412,8 +1412,8 @@
       "link": "https://www.liepin.com/job/1982260293.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-11-11 12:31",
       "isNew": false,
       "stale": false,
@@ -1476,8 +1476,8 @@
       "link": "https://www.liepin.com/job/1985020215.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-11-11 11:26",
       "isNew": false,
       "stale": false,
@@ -1515,8 +1515,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -1551,8 +1551,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -1580,8 +1580,8 @@
       "link": "https://www.liepin.com/job/1987463807.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-22 08:17",
       "isNew": false,
       "stale": false,
@@ -1651,8 +1651,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -1687,8 +1687,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -1716,8 +1716,8 @@
       "link": "https://www.liepin.com/job/1987504023.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-22 21:46",
       "isNew": false,
       "stale": false,
@@ -1748,8 +1748,8 @@
       "link": "https://www.liepin.com/job/1987501653.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-22 21:46",
       "isNew": false,
       "stale": false,
@@ -1979,8 +1979,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -2104,8 +2104,8 @@
       "link": "https://www.liepin.com/job/1984948579.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-11-11 11:26",
       "isNew": false,
       "stale": false,
@@ -2136,8 +2136,8 @@
       "link": "https://www.liepin.com/job/1987433705.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-22 08:17",
       "isNew": false,
       "stale": false,
@@ -2175,8 +2175,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -2211,8 +2211,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -2247,8 +2247,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -2379,8 +2379,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -2415,8 +2415,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -2451,8 +2451,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -2487,8 +2487,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -2523,8 +2523,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -2687,8 +2687,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -2723,8 +2723,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -2759,8 +2759,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -2795,8 +2795,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -2831,8 +2831,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -2867,8 +2867,8 @@
       "cls": "g",
       "isNew": false,
       "stale": false,
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "在榜天数": 42
     },
     {
@@ -2896,8 +2896,8 @@
       "link": "https://www.liepin.com/job/1987487157.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-22 21:46",
       "isNew": false,
       "stale": false,
@@ -2992,8 +2992,8 @@
       "link": "https://www.liepin.com/job/1987502475.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-22 21:46",
       "isNew": false,
       "stale": false,
@@ -3408,8 +3408,8 @@
       "link": "https://www.liepin.com/job/1983444589.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-22 08:17",
       "isNew": false,
       "stale": false,
@@ -3440,8 +3440,8 @@
       "link": "https://www.liepin.com/job/1986034625.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-22 08:17",
       "isNew": false,
       "stale": false,
@@ -3472,8 +3472,8 @@
       "link": "https://www.liepin.com/job/1987458603.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-22 08:17",
       "isNew": false,
       "stale": false,
@@ -3952,8 +3952,8 @@
       "link": "https://www.liepin.com/job/1967075811.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-02 09:50",
       "isNew": false,
       "stale": false,
@@ -3984,8 +3984,8 @@
       "link": "https://www.liepin.com/job/1950582373.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-02 09:50",
       "isNew": false,
       "stale": false,
@@ -4831,8 +4831,8 @@
       "link": "https://www.liepin.com/job/1987338463.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-22 08:17",
       "isNew": false,
       "stale": false,
@@ -4959,8 +4959,8 @@
       "link": "https://www.liepin.com/job/1948179891.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-02 09:50",
       "isNew": false,
       "stale": false,
@@ -5215,8 +5215,8 @@
       "link": "https://www.liepin.com/job/1985059441.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-11-22 08:18",
       "isNew": false,
       "stale": false,
@@ -5439,8 +5439,8 @@
       "link": "https://www.liepin.com/job/1967757143.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-11-11 14:19",
       "isNew": false,
       "stale": false,
@@ -5615,8 +5615,8 @@
       "link": "https://www.liepin.com/job/1985583623.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-12 17:36",
       "isNew": false,
       "stale": false,
@@ -6213,7 +6213,7 @@
       "firstSeen": "2026-11-14 21:16",
       "isNew": false,
       "stale": true,
-      "在榜天数": 39
+      "在榜天数": 40
     },
     {
       "id": 183,
@@ -6405,7 +6405,7 @@
       "firstSeen": "2026-12-20 19:52",
       "isNew": false,
       "stale": true,
-      "在榜天数": 3
+      "在榜天数": 4
     },
     {
       "id": 189,
@@ -6469,7 +6469,7 @@
       "firstSeen": "2026-12-18 20:21",
       "isNew": false,
       "stale": true,
-      "在榜天数": 5
+      "在榜天数": 6
     },
     {
       "id": 191,
@@ -6501,7 +6501,7 @@
       "firstSeen": "2026-12-18 20:21",
       "isNew": false,
       "stale": true,
-      "在榜天数": 5
+      "在榜天数": 6
     },
     {
       "id": 192,
@@ -7520,8 +7520,8 @@
       "link": "https://www.liepin.com/job/1986159467.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-11-11 14:19",
       "isNew": false,
       "stale": false,
@@ -8078,6 +8078,38 @@
     {
       "id": 237,
       "city": "xa",
+      "co": "深圳市万斯得自动化设备",
+      "coTag": "",
+      "role": "发动机结构设计工程师",
+      "area": "西安·未央区",
+      "exp": "2年及以上",
+      "edu": "本科",
+      "eduOk": true,
+      "pay": "1-1.5万",
+      "payNote": "",
+      "score": 82,
+      "g": "core",
+      "cls": "g",
+      "chips": [
+        "多台非标整机方案设计与落"
+      ],
+      "why": "岗位要求里的多台非标整机方案设计与落地（CNC上下料、保压拆解、转盘组装），你都实打实做过；薪资上限 1-1.5万，是这块的天花板档，值得优先投；在西安，正是你简历写的期望城市。",
+      "msg": "您好，看到贵司在招「发动机结构设计工程师」。我 16 年机械设计、10 年 3C 非标治具与自动化。整机结构我独立扛：双车床上下料单元、手机屏幕保压拆解回流线、四工位转盘组装测试机，都是从方案、出图、BOM 跟到现场验收。我人在西安，正是简历写的期望城市，简历和作品集发您看看？",
+      "src": "前程无忧",
+      "srcUrl": "https://msearch.51job.com/jobs/xian-glq/174530297.html?rc=czzpzqlb_",
+      "link": "https://msearch.51job.com/jobs/xian-glq/174530297.html?rc=czzpzqlb_",
+      "boss": false,
+      "postAt": "",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
+      "firstSeen": "2026-12-24 21:34",
+      "isNew": true,
+      "stale": false,
+      "在榜天数": 0
+    },
+    {
+      "id": 238,
+      "city": "xa",
       "co": "上海星环聚能科技",
       "coTag": "",
       "role": "发动机结构设计工程师",
@@ -8108,7 +8140,7 @@
       "在榜天数": 0
     },
     {
-      "id": 238,
+      "id": 239,
       "city": "xa",
       "co": "西安市山湖汽车零部件制造",
       "coTag": "",
@@ -8132,15 +8164,15 @@
       "link": "https://msearch.51job.com/jobs/xian-gxjs/172348977.html?rc=czzpzqlb_",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 13:38",
-      "lastSeen": "2026-12-24 13:38",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-24 13:38",
       "isNew": true,
-      "stale": true,
+      "stale": false,
       "在榜天数": 0
     },
     {
-      "id": 239,
+      "id": 240,
       "city": "xa",
       "co": "ABB（中国）",
       "coTag": "",
@@ -8164,15 +8196,15 @@
       "link": "https://msearch.51job.com/jobs/xian-glq/174530297.html?rc=czzpzqlb_",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 06:44",
-      "lastSeen": "2026-12-24 06:44",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-23 13:34",
       "isNew": false,
-      "stale": true,
+      "stale": false,
       "在榜天数": 1
     },
     {
-      "id": 240,
+      "id": 241,
       "city": "xa",
       "co": "四方北京",
       "coTag": "",
@@ -8196,15 +8228,15 @@
       "link": "https://www.liepin.com/job/1978736213.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-22 21:46",
       "isNew": false,
       "stale": false,
       "在榜天数": 1
     },
     {
-      "id": 241,
+      "id": 242,
       "city": "xa",
       "co": "汇川技术",
       "coTag": "",
@@ -8228,15 +8260,15 @@
       "link": "https://www.liepin.com/job/1987482147.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-22 08:17",
       "isNew": false,
       "stale": false,
       "在榜天数": 2
     },
     {
-      "id": 242,
+      "id": 243,
       "city": "xa",
       "co": "汇川技术",
       "coTag": "",
@@ -8260,15 +8292,15 @@
       "link": "https://www.liepin.com/job/1987124227.shtml",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-24 19:21",
-      "lastSeen": "2026-12-24 19:21",
+      "addAt": "2026-12-24 21:34",
+      "lastSeen": "2026-12-24 21:34",
       "firstSeen": "2026-12-22 08:17",
       "isNew": false,
       "stale": false,
       "在榜天数": 2
     },
     {
-      "id": 243,
+      "id": 244,
       "city": "xa",
       "co": "陕西航天泵阀科技集团",
       "coTag": "",
@@ -8300,44 +8332,12 @@
       "在榜天数": 2
     },
     {
-      "id": 244,
+      "id": 245,
       "city": "xa",
       "co": "西安上罗科技",
       "coTag": "",
       "role": "结构工程师（西安）",
       "area": "西安·阎良区",
-      "exp": "3年及以上",
-      "edu": "本科",
-      "eduOk": true,
-      "pay": "1.4-2.5万",
-      "payNote": "",
-      "score": 82,
-      "g": "core",
-      "cls": "g",
-      "chips": [
-        "多台非标整机方案设计与落"
-      ],
-      "why": "岗位要求里的多台非标整机方案设计与落地（CNC上下料、保压拆解、转盘组装），你都实打实做过；薪资上限 1.4-2.5万，是这块的天花板档，值得优先投；在西安，正是你简历写的期望城市。",
-      "msg": "您好，看到贵司在招「结构工程师(西安)」。我 16 年机械设计、10 年 3C 非标治具与自动化。整机结构我独立扛：双车床上下料单元、手机屏幕保压拆解回流线、四工位转盘组装测试机，都是从方案、出图、BOM 跟到现场验收。我人在西安，正是简历写的期望城市，简历和作品集发您看看？",
-      "src": "前程无忧",
-      "srcUrl": "https://msearch.51job.com/jobs/xian-gxjs/173348241.html?rc=czzpzqlb_",
-      "link": "https://msearch.51job.com/jobs/xian-gxjs/173348241.html?rc=czzpzqlb_",
-      "boss": false,
-      "postAt": "",
-      "addAt": "2026-12-21 13:23",
-      "lastSeen": "2026-12-21 13:23",
-      "firstSeen": "2026-12-21 13:23",
-      "isNew": false,
-      "stale": true,
-      "在榜天数": 3
-    },
-    {
-      "id": 245,
-      "city": "xa",
-      "co": "西安锦江物业服务",
-      "coTag": "",
-      "role": "结构工程师（西安）",
-      "area": "西安·未央区",
       "exp": "3年及以上",
       "edu": "本科",
       "eduOk": true,
@@ -8366,14 +8366,14 @@
     {
       "id": 246,
       "city": "xa",
-      "co": "西安上罗科技",
+      "co": "西安锦江物业服务",
       "coTag": "",
-      "role": "发动机结构设计工程师",
-      "area": "西安·阎良区",
-      "exp": "2年及以上",
+      "role": "结构工程师（西安）",
+      "area": "西安·未央区",
+      "exp": "3年及以上",
       "edu": "本科",
       "eduOk": true,
-      "pay": "1-1.5万",
+      "pay": "1.4-2.5万",
       "payNote": "",
       "score": 82,
       "g": "core",
@@ -8381,16 +8381,16 @@
       "chips": [
         "多台非标整机方案设计与落"
       ],
-      "why": "岗位要求里的多台非标整机方案设计与落地（CNC上下料、保压拆解、转盘组装），你都实打实做过；薪资上限 1-1.5万，是这块的天花板档，值得优先投；在西安，正是你简历写的期望城市。",
-      "msg": "您好，看到贵司在招「发动机结构设计工程师」。我 16 年机械设计、10 年 3C 非标治具与自动化。整机结构我独立扛：双车床上下料单元、手机屏幕保压拆解回流线、四工位转盘组装测试机，都是从方案、出图、BOM 跟到现场验收。我人在西安，正是简历写的期望城市，简历和作品集发您看看？",
+      "why": "岗位要求里的多台非标整机方案设计与落地（CNC上下料、保压拆解、转盘组装），你都实打实做过；薪资上限 1.4-2.5万，是这块的天花板档，值得优先投；在西安，正是你简历写的期望城市。",
+      "msg": "您好，看到贵司在招「结构工程师(西安)」。我 16 年机械设计、10 年 3C 非标治具与自动化。整机结构我独立扛：双车床上下料单元、手机屏幕保压拆解回流线、四工位转盘组装测试机，都是从方案、出图、BOM 跟到现场验收。我人在西安，正是简历写的期望城市，简历和作品集发您看看？",
       "src": "前程无忧",
-      "srcUrl": "https://msearch.51job.com/jobs/xian-glq/174530297.html?rc=czzpzqlb_",
-      "link": "https://msearch.51job.com/jobs/xian-glq/174530297.html?rc=czzpzqlb_",
+      "srcUrl": "https://msearch.51job.com/jobs/xian-gxjs/173348241.html?rc=czzpzqlb_",
+      "link": "https://msearch.51job.com/jobs/xian-gxjs/173348241.html?rc=czzpzqlb_",
       "boss": false,
       "postAt": "",
-      "addAt": "2026-12-21 01:43",
-      "lastSeen": "2026-12-21 01:43",
-      "firstSeen": "2026-12-21 01:43",
+      "addAt": "2026-12-21 13:23",
+      "lastSeen": "2026-12-21 13:23",
+      "firstSeen": "2026-12-21 13:23",
       "isNew": false,
       "stale": true,
       "在榜天数": 3
