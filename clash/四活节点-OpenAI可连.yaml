@@ -1,0 +1,136 @@
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  fallback:
+  - https://1.1.1.1/dns-query
+  - https://dns.google/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+proxies:
+- name: 11-Hysteria-163.172.117.163
+  server: 163.172.117.163
+  port: 36699
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+- name: 12-Hysteria-195.154.44.227
+  server: 195.154.44.227
+  port: 55668
+  type: hysteria
+  auth_str: github.com/Alvin9999-newpac/fanqiang
+  auth-str: github.com/Alvin9999-newpac/fanqiang
+  up: 20
+  down: 20
+  skip-cert-verify: true
+  alpn:
+  - h3
+- name: 14-VMess-202.50.253.69
+  server: 202.50.253.69
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+- name: 17-Hysteria-137.175.82.41
+  server: 137.175.82.41
+  port: 20022
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+proxy-groups:
+- name: 🚀 节点选择
+  type: select
+  proxies:
+  - 🔁 自动选最快
+  - 11-Hysteria-163.172.117.163
+  - 12-Hysteria-195.154.44.227
+  - 14-VMess-202.50.253.69
+  - 17-Hysteria-137.175.82.41
+  - DIRECT
+- name: 🔁 自动选最快
+  type: url-test
+  proxies:
+  - 11-Hysteria-163.172.117.163
+  - 12-Hysteria-195.154.44.227
+  - 14-VMess-202.50.253.69
+  - 17-Hysteria-137.175.82.41
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 100
+- name: 🤖 OpenAI 专用
+  type: select
+  proxies:
+  - 🔁 自动选最快
+  - 11-Hysteria-163.172.117.163
+  - 12-Hysteria-195.154.44.227
+  - 14-VMess-202.50.253.69
+  - 17-Hysteria-137.175.82.41
+- name: 🐟 漏网之鱼
+  type: select
+  proxies:
+  - 🚀 节点选择
+  - DIRECT
+rules:
+- DOMAIN-SUFFIX,openai.com,🤖 OpenAI 专用
+- DOMAIN-SUFFIX,chatgpt.com,🤖 OpenAI 专用
+- DOMAIN-SUFFIX,chat.com,🤖 OpenAI 专用
+- DOMAIN-SUFFIX,sora.com,🤖 OpenAI 专用
+- DOMAIN-SUFFIX,oaistatic.com,🤖 OpenAI 专用
+- DOMAIN-SUFFIX,oaiusercontent.com,🤖 OpenAI 专用
+- DOMAIN-KEYWORD,openai,🤖 OpenAI 专用
+- DOMAIN-SUFFIX,anthropic.com,🚀 节点选择
+- DOMAIN-SUFFIX,claude.ai,🚀 节点选择
+- DOMAIN-SUFFIX,google.com,🚀 节点选择
+- DOMAIN-SUFFIX,googleapis.com,🚀 节点选择
+- DOMAIN-SUFFIX,gstatic.com,🚀 节点选择
+- DOMAIN-SUFFIX,googleusercontent.com,🚀 节点选择
+- DOMAIN-SUFFIX,youtube.com,🚀 节点选择
+- DOMAIN-SUFFIX,ytimg.com,🚀 节点选择
+- DOMAIN-SUFFIX,googlevideo.com,🚀 节点选择
+- DOMAIN-SUFFIX,twitter.com,🚀 节点选择
+- DOMAIN-SUFFIX,x.com,🚀 节点选择
+- DOMAIN-SUFFIX,github.com,🚀 节点选择
+- DOMAIN-SUFFIX,githubusercontent.com,🚀 节点选择
+- DOMAIN-SUFFIX,telegram.org,🚀 节点选择
+- DOMAIN-SUFFIX,t.me,🚀 节点选择
+- DOMAIN-SUFFIX,wikipedia.org,🚀 节点选择
+- DOMAIN-SUFFIX,huggingface.co,🚀 节点选择
+- DOMAIN-SUFFIX,ipify.org,🚀 节点选择
+- DOMAIN-SUFFIX,ipinfo.io,🚀 节点选择
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- GEOIP,CN,DIRECT
+- MATCH,🐟 漏网之鱼
